@@ -6,8 +6,6 @@ services:
     environment:
       - discovery.type=single-node
       - DISABLE_SECURITY_PLUGIN=true
-    networks:
-      - opensearch-net
 
   dashboard:
     image: opensearchproject/opensearch-dashboards:latest
@@ -16,8 +14,6 @@ services:
     environment:
       - OPENSEARCH_HOSTS=http://opensearch:9200
       - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
-    networks:
-      - opensearch-net
 
   postgres:
     image: postgres:17
@@ -31,9 +27,6 @@ services:
       # Postgres is the source of truth, so its data is persisted.
       # OpenSearch has no volume: its index can always be rebuilt from Postgres.
       - postgres-data:/var/lib/postgresql/data
-
-networks:
-  opensearch-net:
 
 volumes:
   postgres-data:

@@ -13,7 +13,7 @@ from sqlmodel import Session, select
 
 from app.db import engine
 from app.models import Movie
-from app.search import ALIAS, client, create_versioned_index, to_document
+from app.search import ALIAS, client, create_versioned_index, ensure_index, to_document
 
 
 def main() -> None:
@@ -36,9 +36,8 @@ def main() -> None:
     client.indices.refresh(index=new_index)
     print(f"Indexed {ok} movies")
 
-    old_indices = list(client.indices.get_alias(name=ALIAS)) if client.indices.exists_alias(name=ALIAS) else []
-    if client.indices.exists(index=ALIAS) and not old_indices:
-        client.indices.delete(index=ALIAS)  # a plain index named "movies" blocks the alias
+    ensure_index()  # so the alias exists and the switch below has something to replace
+    old_indices = list(client.indices.get_alias(name=ALIAS))
 
     # Both actions are applied together: searches never see a missing or empty index.
     client.indices.update_aliases(body={"actions": [

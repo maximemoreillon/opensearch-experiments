@@ -54,12 +54,8 @@ def create_versioned_index() -> str:
 
 def ensure_index() -> None:
     """At startup: make sure the alias exists and points to an index."""
-    if client.indices.exists_alias(name=ALIAS):
-        return
-    if client.indices.exists(index=ALIAS):
-        # A plain index named "movies" (from the earlier scripts) would block the alias.
-        client.indices.delete(index=ALIAS)
-    client.indices.put_alias(index=create_versioned_index(), name=ALIAS)
+    if not client.indices.exists_alias(name=ALIAS):
+        client.indices.put_alias(index=create_versioned_index(), name=ALIAS)
 
 
 # ---------- Documents ----------
