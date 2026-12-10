@@ -1,0 +1,23 @@
+services:
+  opensearch:
+    image: opensearchproject/opensearch:latest
+    ports:
+      - 9200:9200
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+    networks:
+      - opensearch-net
+
+  dashboard:
+    image: opensearchproject/opensearch-dashboards:latest
+    ports:
+      - 5601:5601
+    environment:
+      - OPENSEARCH_HOSTS=http://opensearch:9200
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+    networks:
+      - opensearch-net
+
+networks:
+  opensearch-net:
