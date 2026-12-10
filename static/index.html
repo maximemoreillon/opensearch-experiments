@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie search</title>
+  <style>
+    :root { color-scheme: light dark; --muted: #888; --border: #8884; }
+    * { box-sizing: border-box; }
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+    header a { color: var(--muted); font-size: 0.9rem; }
+    input[type=search] { width: 100%; padding: 0.7rem 0.9rem; font-size: 1.1rem; border: 1px solid var(--border); border-radius: 8px; }
+    .layout { display: grid; grid-template-columns: 180px 1fr; gap: 2rem; margin-top: 1.5rem; }
+    aside h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 0.5rem; }
+    aside label { display: flex; gap: 0.4rem; align-items: center; padding: 0.15rem 0; cursor: pointer; }
+    aside .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .summary { color: var(--muted); margin: 0 0 1rem; }
+    article { padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+    article h3 { margin: 0; font-size: 1.05rem; }
+    article .meta { color: var(--muted); font-size: 0.85rem; }
+    article p { margin: 0.3rem 0 0; }
+    .score { float: right; color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    mark { background: #fd4a; color: inherit; border-radius: 2px; padding: 0 1px; }
+    nav { display: flex; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+    button { padding: 0.35rem 0.8rem; border: 1px solid var(--border); border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    .error { color: #d33; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Movie search</h1>
+    <a href="/docs">API docs (CRUD) →</a>
+  </header>
+
+  <input type="search" id="q" placeholder="Search titles and plots…" autofocus autocomplete="off">
+
+  <div class="layout">
+    <aside>
+      <h2>Genres</h2>
+      <div id="facets"></div>
+    </aside>
+    <main>
+      <p class="summary" id="summary"></p>
+      <div id="results"></div>
+      <nav>
+        <button id="prev">← Prev</button>
+        <span id="page"></span>
+        <button id="next">Next →</button>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    const PAGE_SIZE = 10;
+    const state = { q: "", genres: new Set(), page: 1 };
+    const $ = (id) => document.getElementById(id);
+    let requestId = 0;
+
+    async function search() {
+      const params = new URLSearchParams({ q: state.q, page: state.page, size: PAGE_SIZE });
+      state.genres.forEach((g) => params.append("genre", g));
+
+      // Ignore responses that arrive after a newer request was sent.
+      const id = ++requestId;
+      let data;
+      try {
+        const res = await fetch(`/api/search?${params}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+      } catch (err) {
+        $("summary").innerHTML = `<span class="error">Search failed: ${err.message}. Is OpenSearch running?</span>`;
+        return;
+      }
+      if (id !== requestId) return;
+
+      renderFacets(data.facets.genres);
+      renderResults(data);
+    }
+
+    function renderFacets(buckets) {
+      // Keep ticked genres visible even if the search text leaves them with 0 hits.
+      const counts = new Map(buckets.map((b) => [b.value, b.count]));
+      state.genres.forEach((g) => counts.has(g) || counts.set(g, 0));
+
+      $("facets").replaceChildren(...[...counts].sort().map(([value, count]) => {
+        const label = document.createElement("label");
+        const box = Object.assign(document.createElement("input"), { type: "checkbox", checked: state.genres.has(value) });
+        box.addEventListener("change", () => {
+          box.checked ? state.genres.add(value) : state.genres.delete(value);
+          state.page = 1;
+          search();
+        });
+        const name = document.createElement("span");
+        name.textContent = value;
+        const n = Object.assign(document.createElement("span"), { className: "count", textContent: count });
+        label.append(box, name, n);
+        return label;
+      }));
+    }
+
+    function renderResults({ total, page, size, hits }) {
+      $("summary").textContent = `${total} movie${total === 1 ? "" : "s"}`;
+
+      $("results").replaceChildren(...hits.map((hit) => {
+        const el = document.createElement("article");
+        el.innerHTML = `
+          <span class="score"></span>
+          <h3></h3>
+          <div class="meta"></div>
+          <p></p>`;
+        el.querySelector(".score").textContent = hit.score != null ? `score ${hit.score.toFixed(2)}` : "";
+        el.querySelector(".meta").textContent = `${hit.year} · ★ ${hit.rating} · ${hit.genres.join(", ")}`;
+        // Highlights are safe to insert as HTML: the API asks OpenSearch to
+        // HTML-escape the text (encoder: "html"), so only <mark> tags are markup.
+        setHighlighted(el.querySelector("h3"), hit.highlight.title, hit.title);
+        setHighlighted(el.querySelector("p"), hit.highlight.plot, hit.plot);
+        return el;
+      }));
+
+      const pages = Math.max(1, Math.ceil(total / size));
+      $("page").textContent = `Page ${page} of ${pages}`;
+      $("prev").disabled = page <= 1;
+      $("next").disabled = page >= pages;
+    }
+
+    function setHighlighted(el, fragments, plain) {
+      if (fragments) el.innerHTML = fragments.join(" … ");
+      else el.textContent = plain;
+    }
+
+    // Search as you type, waiting for a short pause between keystrokes.
+    let timer;
+    $("q").addEventListener("input", (e) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        state.q = e.target.value;
+        state.page = 1;
+        search();
+      }, 150);
+    });
+    $("prev").addEventListener("click", () => { state.page--; search(); });
+    $("next").addEventListener("click", () => { state.page++; search(); });
+
+    search();
+  </script>
+</body>
+</html>

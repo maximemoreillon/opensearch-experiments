@@ -19,5 +19,21 @@ services:
     networks:
       - opensearch-net
 
+  postgres:
+    image: postgres:17
+    ports:
+      - 5433:5432 # 5432 is already used on the host
+    environment:
+      - POSTGRES_USER=app
+      - POSTGRES_PASSWORD=app
+      - POSTGRES_DB=movies
+    volumes:
+      # Postgres is the source of truth, so its data is persisted.
+      # OpenSearch has no volume: its index can always be rebuilt from Postgres.
+      - postgres-data:/var/lib/postgresql/data
+
 networks:
   opensearch-net:
+
+volumes:
+  postgres-data:

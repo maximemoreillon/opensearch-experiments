@@ -1,58 +1,24 @@
 [
-  {
-    "title": "The Matrix",
-    "year": 1999,
-    "genres": ["sci-fi", "action"],
-    "rating": 8.7,
-    "plot": "A hacker learns that reality is a simulation and joins a rebellion against the machines."
-  },
-  {
-    "title": "Inception",
-    "year": 2010,
-    "genres": ["sci-fi", "thriller"],
-    "rating": 8.8,
-    "plot": "A thief who steals secrets through dream-sharing is tasked with planting an idea in a target's mind."
-  },
-  {
-    "title": "Spirited Away",
-    "year": 2001,
-    "genres": ["animation", "fantasy"],
-    "rating": 8.6,
-    "plot": "A young girl wanders into a world of spirits and must work in a bathhouse to free her parents."
-  },
-  {
-    "title": "Arrival",
-    "year": 2016,
-    "genres": ["sci-fi", "drama"],
-    "rating": 7.9,
-    "plot": "A linguist is recruited to communicate with alien visitors whose language reshapes her perception of time."
-  },
-  {
-    "title": "Mad Max: Fury Road",
-    "year": 2015,
-    "genres": ["action", "adventure"],
-    "rating": 8.1,
-    "plot": "In a post-apocalyptic wasteland, a drifter and a rebel warrior flee a tyrant across the desert."
-  },
-  {
-    "title": "Paddington 2",
-    "year": 2017,
-    "genres": ["comedy", "family"],
-    "rating": 7.8,
-    "plot": "A polite bear is framed for stealing a pop-up book and sent to prison, where he befriends the inmates."
-  },
-  {
-    "title": "Parasite",
-    "year": 2019,
-    "genres": ["thriller", "drama"],
-    "rating": 8.5,
-    "plot": "A poor family schemes to become employed by a wealthy household, with unexpected consequences."
-  },
-  {
-    "title": "Princess Mononoke",
-    "year": 1997,
-    "genres": ["animation", "fantasy", "adventure"],
-    "rating": 8.4,
-    "plot": "A cursed prince becomes entangled in a war between forest gods and a mining town."
-  }
+  {"title": "The Matrix", "year": 1999, "genres": ["sci-fi", "action"], "rating": 8.7, "plot": "A hacker learns that reality is a simulation and joins a rebellion against the machines."},
+  {"title": "Inception", "year": 2010, "genres": ["sci-fi", "thriller"], "rating": 8.8, "plot": "A thief who steals secrets through dream-sharing is tasked with planting an idea in a target's mind."},
+  {"title": "Interstellar", "year": 2014, "genres": ["sci-fi", "drama"], "rating": 8.7, "plot": "Explorers travel through a wormhole near Saturn to find a new home for humanity as Earth's crops fail."},
+  {"title": "The Dark Knight", "year": 2008, "genres": ["action", "crime"], "rating": 9.0, "plot": "Batman faces the Joker, a criminal mastermind who wants to plunge Gotham City into chaos."},
+  {"title": "Memento", "year": 2000, "genres": ["thriller", "mystery"], "rating": 8.4, "plot": "A man who cannot form new memories uses notes and tattoos to hunt for his wife's killer."},
+  {"title": "Spirited Away", "year": 2001, "genres": ["animation", "fantasy"], "rating": 8.6, "plot": "A young girl wanders into a world of spirits and must work in a bathhouse to free her parents."},
+  {"title": "Princess Mononoke", "year": 1997, "genres": ["animation", "fantasy", "adventure"], "rating": 8.4, "plot": "A cursed prince becomes entangled in a war between forest gods and a mining town."},
+  {"title": "My Neighbor Totoro", "year": 1988, "genres": ["animation", "family", "fantasy"], "rating": 8.1, "plot": "Two sisters move to the countryside and befriend friendly forest spirits."},
+  {"title": "Howl's Moving Castle", "year": 2004, "genres": ["animation", "fantasy", "adventure"], "rating": 8.2, "plot": "A young woman cursed with old age finds refuge in the walking castle of a mysterious wizard."},
+  {"title": "Arrival", "year": 2016, "genres": ["sci-fi", "drama"], "rating": 7.9, "plot": "A linguist is recruited to communicate with alien visitors whose language reshapes her perception of time."},
+  {"title": "Dune", "year": 2021, "genres": ["sci-fi", "adventure"], "rating": 8.0, "plot": "The heir of a noble family must protect a desert planet that produces the most valuable substance in the universe."},
+  {"title": "Blade Runner 2049", "year": 2017, "genres": ["sci-fi", "drama"], "rating": 8.0, "plot": "A replicant blade runner uncovers a secret that could plunge what is left of society into chaos."},
+  {"title": "Prisoners", "year": 2013, "genres": ["thriller", "crime", "drama"], "rating": 8.1, "plot": "A desperate father takes the law into his own hands after his daughter goes missing."},
+  {"title": "Mad Max: Fury Road", "year": 2015, "genres": ["action", "adventure"], "rating": 8.1, "plot": "In a post-apocalyptic wasteland, a drifter and a rebel warrior flee a tyrant across the desert."},
+  {"title": "Happy Feet", "year": 2006, "genres": ["animation", "family", "comedy"], "rating": 6.5, "plot": "A penguin who cannot sing finds his own voice through tap dancing."},
+  {"title": "Paddington", "year": 2014, "genres": ["comedy", "family"], "rating": 7.3, "plot": "A young bear from Peru travels to London in search of a home and is taken in by a kind family."},
+  {"title": "Paddington 2", "year": 2017, "genres": ["comedy", "family"], "rating": 7.8, "plot": "A polite bear is framed for stealing a pop-up book and sent to prison, where he befriends the inmates."},
+  {"title": "Wonka", "year": 2023, "genres": ["family", "fantasy", "comedy"], "rating": 7.0, "plot": "A young chocolate maker with big dreams takes on a cartel of greedy chocolatiers."},
+  {"title": "Parasite", "year": 2019, "genres": ["thriller", "drama"], "rating": 8.5, "plot": "A poor family schemes to become employed by a wealthy household, with unexpected consequences."},
+  {"title": "Memories of Murder", "year": 2003, "genres": ["crime", "mystery", "drama"], "rating": 8.1, "plot": "Two detectives in a rural town struggle to catch a serial killer with little evidence."},
+  {"title": "Snowpiercer", "year": 2013, "genres": ["sci-fi", "action"], "rating": 7.1, "plot": "The last survivors of a frozen Earth live on a train, where the poor passengers revolt against the elite."},
+  {"title": "Okja", "year": 2017, "genres": ["adventure", "drama"], "rating": 7.3, "plot": "A girl risks everything to stop a powerful company from kidnapping her giant animal friend."}
 ]
