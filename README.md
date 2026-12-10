@@ -100,6 +100,26 @@ In `bool_query.py`:
 genre, with an `avg` rating computed inside each bucket. This is how search UIs build
 facet counts.
 
+## Viewing the data in Dashboards
+
+Dashboards does not show an index until you create an **index pattern** for it:
+
+1. Open http://localhost:5601 → menu → **Dashboards Management** → **Index patterns**
+   → **Create index pattern**.
+2. Enter `movies` and click **Next**. For the time field, choose **I don't want to use the
+   time filter**, because the movies have a `year` number but no date field.
+3. Open **Discover** and select the `movies` index pattern.
+
+Or create it from the command line:
+
+```bash
+curl -X POST localhost:5601/api/saved_objects/index-pattern/movies \
+  -H 'osd-xsrf: true' -H 'Content-Type: application/json' \
+  -d '{"attributes":{"title":"movies"}}'
+```
+
+Dev Tools does not need an index pattern: `GET movies/_search` works right away.
+
 ## Exploring further
 
 - Open **Dashboards → Dev Tools** at http://localhost:5601 and paste any query body
